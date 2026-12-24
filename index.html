@@ -1,0 +1,765 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>আরিয়ান গাজী | SOYN Official & হাইপার সিন্ডিকেট ই-স্পোর্টস</title>
+  <meta name="description" content="আরিয়ান গাজী-এর অফিশিয়াল ফ্রি ফায়ার ই-স্পোর্টস পোর্টাল। গিল্ড SOYN Official এবং স্কোয়াড হাইপার সিন্ডিকেট ই-স্পোর্টস-এর কাস্টম চ্যালেঞ্জ পাঠান।" />
+
+  <!-- Open Graph / Social Preview -->
+  <meta property="og:title" content="আরিয়ান গাজী | হাইপার সিন্ডিকেট ই-স্পোর্টস" />
+  <meta property="og:description" content="SOYN Official গিল্ড ও হাইপার সিন্ডিকেট ই-স্পোর্টস-এ কাস্টম চ্যালেঞ্জ পাঠান।" />
+  <meta property="og:image" content="1000035332.png" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&family=Orbitron:wght@600;700;900&display=swap" rel="stylesheet">
+
+  <style>
+    :root {
+      --bg: #07090f;
+      --panel: rgba(16, 20, 34, 0.86);
+      --panel-2: rgba(24, 30, 50, 0.92);
+      --text: #f3f6ff;
+      --muted: #9aa6c7;
+      --fire: #ff6a00;
+      --fire-2: #ffb300;
+      --cyan: #00e5ff;
+      --success: #16db93;
+      --border: rgba(255, 255, 255, 0.11);
+      --glow: 0 0 28px rgba(255, 106, 0, 0.28);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'Hind Siliguri', sans-serif;
+      background:
+        radial-gradient(circle at 15% 10%, rgba(255, 106, 0, 0.18), transparent 40%),
+        radial-gradient(circle at 88% 18%, rgba(0, 229, 255, 0.14), transparent 42%),
+        linear-gradient(180deg, #06080e 0%, #0b0f1b 55%, #06080e 100%);
+      color: var(--text);
+      min-height: 100vh;
+      overflow-x: hidden;
+    }
+
+    .font-tech { font-family: 'Orbitron', 'Hind Siliguri', sans-serif; }
+
+    /* Top Nav */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      backdrop-filter: blur(14px);
+      background: rgba(7, 9, 15, 0.78);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .container { max-width: 1180px; margin: 0 auto; padding: 0 18px; }
+
+    .nav {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      height: 68px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      text-decoration: none;
+      color: var(--text);
+    }
+
+    .brand-badge {
+      width: 38px;
+      height: 38px;
+      border-radius: 10px;
+      background: linear-gradient(135deg, var(--fire), var(--fire-2));
+      display: grid;
+      place-items: center;
+      font-weight: 900;
+      color: #090b10;
+      box-shadow: var(--glow);
+    }
+
+    .brand-title { font-weight: 700; font-size: 1.05rem; line-height: 1.1; }
+    .brand-sub { font-size: 0.76rem; color: var(--cyan); letter-spacing: 0.4px; }
+
+    .nav-links { display: flex; align-items: center; gap: 18px; flex-wrap: wrap; }
+    .nav-links a {
+      color: var(--muted);
+      text-decoration: none;
+      font-size: 0.94rem;
+      font-weight: 500;
+      transition: 0.2s;
+    }
+    .nav-links a:hover { color: var(--fire-2); }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 11px 18px;
+      border-radius: 12px;
+      border: 1px solid transparent;
+      font-weight: 700;
+      font-size: 0.95rem;
+      cursor: pointer;
+      text-decoration: none;
+      transition: 0.22s ease;
+    }
+
+    .btn-fire {
+      background: linear-gradient(135deg, var(--fire), var(--fire-2));
+      color: #090b10;
+      box-shadow: var(--glow);
+    }
+    .btn-fire:hover { transform: translateY(-2px); filter: brightness(1.06); }
+
+    .btn-ghost {
+      background: rgba(255, 255, 255, 0.05);
+      border-color: var(--border);
+      color: var(--text);
+    }
+    .btn-ghost:hover { border-color: var(--cyan); color: var(--cyan); }
+
+    .btn-wa {
+      background: rgba(22, 219, 147, 0.14);
+      border-color: rgba(22, 219, 147, 0.45);
+      color: #87ffd0;
+    }
+
+    /* Hero / Dashboard */
+    .hero { padding: 36px 0 24px; }
+
+    .dashboard-grid {
+      display: grid;
+      grid-template-columns: 1.35fr 0.9fr;
+      gap: 20px;
+      align-items: stretch;
+    }
+
+    .card {
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 22px;
+      box-shadow: 0 18px 45px rgba(0, 0, 0, 0.35);
+    }
+
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 6px 12px;
+      border-radius: 999px;
+      background: rgba(255, 106, 0, 0.14);
+      border: 1px solid rgba(255, 106, 0, 0.38);
+      color: var(--fire-2);
+      font-size: 0.84rem;
+      font-weight: 700;
+      margin-bottom: 14px;
+    }
+
+    h1 {
+      font-size: clamp(1.85rem, 3.8vw, 2.85rem);
+      line-height: 1.15;
+      margin-bottom: 12px;
+    }
+
+    .grad-text {
+      background: linear-gradient(90deg, #ff7b00, #ffd000, #00e5ff);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .hero-desc { color: var(--muted); font-size: 1.03rem; line-height: 1.65; margin-bottom: 18px; }
+
+    .domain-box {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 12px 14px;
+      border-radius: 14px;
+      background: rgba(0, 229, 255, 0.08);
+      border: 1px dashed rgba(0, 229, 255, 0.45);
+      margin-bottom: 18px;
+      font-size: 0.92rem;
+    }
+
+    .cta-row { display: flex; flex-wrap: wrap; gap: 12px; }
+
+    /* Profile Dashboard Card */
+    .profile-card {
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 16px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .profile-top {
+      display: flex;
+      align-items: center;
+      gap: 15px;
+    }
+
+    .avatar-wrap {
+      position: relative;
+      width: 92px;
+      height: 92px;
+      flex-shrink: 0;
+      border-radius: 18px;
+      padding: 3px;
+      background: linear-gradient(135deg, var(--fire), var(--cyan));
+    }
+
+    .avatar-wrap img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      border-radius: 15px;
+      display: block;
+    }
+
+    .status-dot {
+      position: absolute;
+      bottom: -4px;
+      right: -4px;
+      background: #0d1322;
+      color: var(--success);
+      border: 1px solid rgba(22, 219, 147, 0.5);
+      font-size: 0.72rem;
+      font-weight: 700;
+      padding: 2px 7px;
+      border-radius: 999px;
+    }
+
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+    }
+
+    .stat {
+      background: var(--panel-2);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 12px;
+      text-align: center;
+    }
+    .stat strong { display: block; font-size: 1.12rem; color: var(--fire-2); }
+    .stat span { font-size: 0.78rem; color: var(--muted); }
+
+    /* Sections */
+    section { padding: 28px 0; }
+    .sec-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 18px;
+    }
+    .sec-head h2 { font-size: 1.55rem; }
+    .sec-head p { color: var(--muted); font-size: 0.95rem; }
+
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 18px;
+    }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      gap: 20px;
+    }
+
+    .roster-card {
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 18px;
+    }
+
+    .tag {
+      display: inline-block;
+      font-size: 0.78rem;
+      font-weight: 700;
+      padding: 4px 10px;
+      border-radius: 8px;
+      background: rgba(0, 229, 255, 0.12);
+      color: var(--cyan);
+      margin-bottom: 10px;
+    }
+
+    /* Form */
+    .form-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 12px;
+    }
+
+    .field { display: flex; flex-direction: column; gap: 6px; }
+    .field.full { grid-column: 1 / -1; }
+
+    label { font-size: 0.88rem; color: #d8e1ff; font-weight: 600; }
+
+    input, select, textarea {
+      width: 100%;
+      padding: 11px 13px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      background: rgba(7, 10, 18, 0.85);
+      color: var(--text);
+      font-family: inherit;
+      font-size: 0.95rem;
+      outline: none;
+    }
+    input:focus, select:focus, textarea:focus { border-color: var(--fire); }
+
+    .challenge-list { display: flex; flex-direction: column; gap: 10px; max-height: 410px; overflow-y: auto; }
+    .challenge-item {
+      background: var(--panel-2);
+      border: 1px solid var(--border);
+      border-left: 4px solid var(--fire);
+      border-radius: 14px;
+      padding: 13px;
+    }
+    .challenge-meta { display: flex; justify-content: space-between; gap: 8px; font-size: 0.82rem; color: var(--muted); margin-top: 6px; }
+
+    /* Gallery */
+    .gallery-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 16px;
+    }
+
+    .photo-tile {
+      position: relative;
+      border-radius: 18px;
+      overflow: hidden;
+      border: 1px solid var(--border);
+      background: var(--panel);
+      aspect-ratio: 4 / 3;
+    }
+
+    .photo-tile img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .photo-caption {
+      position: absolute;
+      inset: auto 0 0 0;
+      padding: 12px 14px;
+      background: linear-gradient(transparent, rgba(5, 7, 12, 0.92));
+      font-size: 0.88rem;
+      font-weight: 600;
+    }
+
+    /* Footer */
+    footer {
+      margin-top: 34px;
+      border-top: 1px solid var(--border);
+      background: rgba(5, 7, 12, 0.9);
+      padding: 28px 0 36px;
+    }
+
+    .footer-grid {
+      display: grid;
+      grid-template-columns: 1.2fr 1fr 0.8fr;
+      gap: 20px;
+      align-items: center;
+    }
+
+    .footer-photo {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      background: var(--panel);
+      border: 1px solid var(--border);
+      padding: 10px 12px;
+      border-radius: 14px;
+    }
+    .footer-photo img {
+      width: 58px;
+      height: 58px;
+      border-radius: 12px;
+      object-fit: cover;
+    }
+
+    .toast {
+      position: fixed;
+      bottom: 20px;
+      right: 20px;
+      z-index: 99;
+      background: #12241d;
+      border: 1px solid var(--success);
+      color: #b7ffe3;
+      padding: 12px 16px;
+      border-radius: 12px;
+      font-weight: 600;
+      display: none;
+    }
+
+    @media (max-width: 900px) {
+      .dashboard-grid, .grid-3, .grid-2, .gallery-grid, .footer-grid { grid-template-columns: 1fr; }
+      .nav-links { display: none; }
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="container nav">
+      <a href="#top" class="brand">
+        <div class="brand-badge font-tech">HS</div>
+        <div>
+          <div class="brand-title">আরিয়ান গাজী</div>
+          <div class="brand-sub">SOYN Official • হাইপার সিন্ডিকেট ই-স্পোর্টস</div>
+        </div>
+      </a>
+
+      <nav class="nav-links">
+        <a href="#dashboard">ড্যাশবোর্ড</a>
+        <a href="#roster">গিল্ড ও স্কোয়াড</a>
+        <a href="#challenge">কাস্টম চ্যালেঞ্জ</a>
+        <a href="#gallery">গ্যালারি</a>
+      </nav>
+
+      <a href="#challenge" class="btn btn-fire">চ্যালেঞ্জ দিন</a>
+    </div>
+  </header>
+
+  <main id="top">
+    <!-- Hero & Dashboard -->
+    <section id="dashboard" class="hero">
+      <div class="container dashboard-grid">
+        <div class="card">
+          <div class="pill">🔥 FREE FIRE ESPORTS HUB • LIVE</div>
+          <h1>
+            স্বাগতম <span class="grad-text">হাইপার সিন্ডিকেট ই-স্পোর্টস</span>-এ
+          </h1>
+          <p class="hero-desc">
+            ফাউন্ডার ও ক্যাপ্টেন <strong>আরিয়ান গাজী</strong>-এর অফিশিয়াল পোর্টাল। আমাদের গিল্ড <strong>SOYN Official</strong> এবং স্কোয়াড <strong>হাইপার সিন্ডিকেট ই-স্পোর্টস</strong>-এর সাথে সরাসরি কাস্টম রুম চ্যালেঞ্জ, স্ক্রিম ও যোগাযোগ করুন।
+          </p>
+
+          <div class="domain-box">
+            <span>🌐 ডোমেইন / ইউআরএল পরিচয়: <strong>আরিয়ান গাজী</strong> (<code>arian-ghazi.pages.dev</code> / কাস্টম ডোমেইন)</span>
+            <button class="btn btn-ghost" style="padding:6px 12px; font-size:0.84rem;" onclick="copyText('https://www.facebook.com/share/1F9bafRyxL/', 'ফেসবুক লিংক কপি হয়েছে!')">লিংক কপি</button>
+          </div>
+
+          <div class="cta-row">
+            <a href="#challenge" class="btn btn-fire">⚔️ কাস্টম চ্যালেঞ্জ পাঠান</a>
+            <a href="https://wa.me/8801979207616?text=%E0%A6%B9%E0%A7%87%20%E0%A6%86%E0%A6%B0%E0%A6%BF%E0%A6%AF%E0%A6%BC%E0%A6%BE%E0%A6%A8%20%E0%A6%97%E0%A6%BE%E0%A6%9C%E0%A7%80%2C%20%E0%A6%B9%E0%A6%BE%E0%A6%87%E0%A6%AA%E0%A6%BE%E0%A6%B0%20%E0%A6%B8%E0%A6%BF%E0%A6%A8%E0%A7%8D%E0%A6%A1%E0%A6%BF%E0%A6%95%E0%A7%87%E0%A6%9F%20%E0%A6%87-%E0%A6%B8%E0%A7%8D%E0%A6%AA%E0%A7%8B%E0%A6%B0%E0%A7%8D%E0%A6%9F%E0%A6%B8-%E0%A6%8F%20%E0%A6%95%E0%A6%BE%E0%A6%B8%E0%A7%8D%E0%A6%9F%E0%A6%AE%20%E0%A6%9A%E0%A7%8D%E0%A6%AF%E0%A6%BE%E0%A6%B2%E0%A7%87%E0%A6%9E%E0%A7%8D%E0%A6%9C%20%E0%A6%A6%E0%A6%BF%E0%A6%A4%E0%A7%87%20%E0%A6%9A%E0%A6%BE%E0%A6%87%21" target="_blank" rel="noopener" class="btn btn-wa">💬 WhatsApp: 01979207616</a>
+            <a href="https://www.facebook.com/share/1F9bafRyxL/" target="_blank" rel="noopener" class="btn btn-ghost">📘 Facebook ID</a>
+          </div>
+        </div>
+
+        <!-- Dashboard Profile Card -->
+        <aside class="card profile-card">
+          <div>
+            <div class="profile-top">
+              <div class="avatar-wrap">
+                <img src="1000035332.png" alt="আরিয়ান গাজী ড্যাশবোর্ড ছবি" />
+                <span class="status-dot">● ONLINE</span>
+              </div>
+              <div>
+                <div class="tag">OWNER & IGL</div>
+                <h2 style="font-size:1.35rem;">আরিয়ান গাজী</h2>
+                <p style="color:var(--muted); font-size:0.9rem;">গিল্ড: <strong>SOYN Official</strong></p>
+                <p style="color:var(--fire-2); font-size:0.86rem;">স্কোয়াড: হাইপার সিন্ডিকেট ই-স্পোর্টস</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="stats-grid">
+            <div class="stat">
+              <strong>SOYN</strong>
+              <span>Official Guild</span>
+            </div>
+            <div class="stat">
+              <strong>4v4 / CS</strong>
+              <span>Custom Ready</span>
+            </div>
+            <div class="stat">
+              <strong>BD</strong>
+              <span>Server Region</span>
+            </div>
+          </div>
+
+          <div style="display:flex; gap:10px; flex-wrap:wrap;">
+            <button class="btn btn-ghost" style="flex:1;" onclick="copyText('01979207616', 'WhatsApp নম্বর কপি হয়েছে!')">📋 01979207616</button>
+            <a href="#challenge" class="btn btn-fire" style="flex:1;">📥 চ্যালেঞ্জ ইনবক্স</a>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- Guild & Squad Info -->
+    <section id="roster">
+      <div class="container">
+        <div class="sec-head">
+          <div>
+            <h2>গিল্ড ও স্কোয়াড ওভারভিউ</h2>
+            <p>মডার্ন কম্পিটিটিভ ফ্রি ফায়ার সেটআপ</p>
+          </div>
+        </div>
+
+        <div class="grid-3">
+          <div class="roster-card">
+            <span class="tag">GUILD</span>
+            <h3>SOYN Official</h3>
+            <p style="color:var(--muted); margin-top:8px; line-height:1.6;">
+              অফিশিয়াল গিল্ড কমিউনিটি যেখানে নিয়মিত গ্লোরি পুশ, টুর্নামেন্ট প্র্যাকটিস এবং নতুন প্লেয়ার ট্রায়াল নেওয়া হয়।
+            </p>
+          </div>
+
+          <div class="roster-card">
+            <span class="tag">SQUAD</span>
+            <h3>হাইপার সিন্ডিকেট ই-স্পোর্টস</h3>
+            <p style="color:var(--muted); margin-top:8px; line-height:1.6;">
+              মেইন কম্পিটিটিভ স্কোয়াড — ক্ল্যাশ স্কোয়াড (CS), ফুল ম্যাপ স্ক্রিম এবং কাস্টম চ্যালেঞ্জের জন্য সর্বদা প্রস্তুত।
+            </p>
+          </div>
+
+          <div class="roster-card">
+            <span class="tag">DIRECT CONTACT</span>
+            <h3>সরাসরি কানেক্ট</h3>
+            <p style="color:var(--muted); margin-top:8px; line-height:1.6;">
+              WhatsApp: <strong>01979207616</strong><br/>
+              Facebook: <a href="https://www.facebook.com/share/1F9bafRyxL/" target="_blank" rel="noopener" style="color:var(--cyan);">প্রোফাইল লিংক</a>
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Custom Challenge Form + Inbox -->
+    <section id="challenge">
+      <div class="container">
+        <div class="sec-head">
+          <div>
+            <h2>কাস্টম চ্যালেঞ্জ পাঠান</h2>
+            <p>আপনার টিমের চ্যালেঞ্জ পাঠালে ড্যাশবোর্ড ইনবক্সে যুক্ত হবে এবং সরাসরি WhatsApp-এ পাঠানো যাবে</p>
+          </div>
+        </div>
+
+        <div class="grid-2">
+          <div class="card">
+            <form id="challengeForm" class="form-grid">
+              <div class="field">
+                <label for="challengerName">আপনার নাম / টিমের নাম</label>
+                <input id="challengerName" required placeholder="যেমন: Shadow Squad BD" />
+              </div>
+
+              <div class="field">
+                <label for="targetTeam">চ্যালেঞ্জ কাকে দিচ্ছেন?</label>
+                <select id="targetTeam">
+                  <option value="হাইপার সিন্ডিকেট ই-স্পোর্টস (স্কোয়াড)">হাইপার সিন্ডিকেট ই-স্পোর্টস (স্কোয়াড)</option>
+                  <option value="SOYN Official (গিল্ড)">SOYN Official (গিল্ড)</option>
+                  <option value="আরিয়ান গাজী (1v1 / ডুও)">আরিয়ান গাজী (1v1 / ডুও)</option>
+                </select>
+              </div>
+
+              <div class="field">
+                <label for="mode">ম্যাচ মোড</label>
+                <select id="mode">
+                  <option value="Clash Squad (4v4)">Clash Squad (4v4)</option>
+                  <option value="Custom Room (Unlimited Ammo)">Custom Room (Unlimited Ammo)</option>
+                  <option value="Competitive CS (Limited Ammo)">Competitive CS (Limited Ammo)</option>
+                  <option value="Battle Royale Scrim">Battle Royale Scrim</option>
+                </select>
+              </div>
+
+              <div class="field">
+                <label for="contactPhone">আপনার WhatsApp / UID</label>
+                <input id="contactPhone" required placeholder="যেমন: 01XXXXXXXXX / UID 123456789" />
+              </div>
+
+              <div class="field full">
+                <label for="notes">সময়, রুলস বা অতিরিক্ত নোট</label>
+                <textarea id="notes" rows="3" placeholder="যেমন: আজ রাত ৯টায়, BD সার্ভার, কাস্টম কার্ড আমাদের।"></textarea>
+              </div>
+
+              <div class="field full" style="display:flex; gap:10px; flex-wrap:wrap;">
+                <button type="submit" class="btn btn-fire">⚡ চ্যালেঞ্জ সাবমিট করুন</button>
+                <button type="button" id="sendWaBtn" class="btn btn-wa">💬 WhatsApp-এ পাঠান</button>
+              </div>
+            </form>
+          </div>
+
+          <div class="card">
+            <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:12px;">
+              <h3 style="font-size:1.15rem;">📥 আরিয়ান গাজী — চ্যালেঞ্জ ইনবক্স</h3>
+              <button class="btn btn-ghost" style="padding:6px 10px; font-size:0.8rem;" onclick="clearChallenges()">ক্লিয়ার</button>
+            </div>
+            <div id="challengeList" class="challenge-list"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Bottom Photo Gallery -->
+    <section id="gallery">
+      <div class="container">
+        <div class="sec-head">
+          <div>
+            <h2>ফাউন্ডার ও ই-স্পোর্টস গ্যালারি</h2>
+            <p>নিচের সেকশনেও আপনার ছবি যুক্ত রাখা হয়েছে</p>
+          </div>
+        </div>
+
+        <div class="gallery-grid">
+          <div class="photo-tile">
+            <img src="1000035332.png" alt="আরিয়ান গাজী প্রোফাইল" />
+            <div class="photo-caption">আরিয়ান গাজী • Founder & Captain</div>
+          </div>
+          <div class="photo-tile">
+            <img src="1000035332.png" alt="SOYN Official গিল্ড লিডার" />
+            <div class="photo-caption">SOYN Official • Guild Leader</div>
+          </div>
+          <div class="photo-tile">
+            <img src="1000035332.png" alt="হাইপার সিন্ডিকেট ই-স্পোর্টস" />
+            <div class="photo-caption">হাইপার সিন্ডিকেট ই-স্পোর্টস • Squad</div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container footer-grid">
+      <div class="footer-photo">
+        <img src="1000035332.png" alt="আরিয়ান গাজী ফুটার ছবি" />
+        <div>
+          <strong>আরিয়ান গাজী</strong>
+          <div style="color:var(--muted); font-size:0.86rem;">SOYN Official • হাইপার সিন্ডিকেট ই-স্পোর্টস</div>
+        </div>
+      </div>
+
+      <div style="color:var(--muted); font-size:0.92rem; line-height:1.7;">
+        <div>WhatsApp: <strong style="color:var(--text);">01979207616</strong></div>
+        <div>Facebook: <a href="https://www.facebook.com/share/1F9bafRyxL/" target="_blank" rel="noopener" style="color:var(--cyan);">facebook.com/share/1F9bafRyxL</a></div>
+      </div>
+
+      <div style="text-align:left; color:var(--muted); font-size:0.85rem;">
+        © <span id="yr"></span> আরিয়ান গাজী। সর্বস্বত্ব সংরক্ষিত।
+      </div>
+    </div>
+  </footer>
+
+  <div id="toast" class="toast"></div>
+
+  <script>
+    const STORAGE_KEY = 'hs_esports_challenges_v1';
+    document.getElementById('yr').textContent = new Date().getFullYear();
+
+    function showToast(msg) {
+      const el = document.getElementById('toast');
+      el.textContent = msg;
+      el.style.display = 'block';
+      clearTimeout(window._t);
+      window._t = setTimeout(() => { el.style.display = 'none'; }, 2600);
+    }
+
+    function copyText(text, msg) {
+      navigator.clipboard?.writeText(text);
+      showToast(msg);
+    }
+
+    function getChallenges() {
+      try {
+        return JSON.parse(localStorage.getItem(STORAGE_KEY) || '[]');
+      } catch {
+        return [];
+      }
+    }
+
+    function renderChallenges() {
+      const list = document.getElementById('challengeList');
+      const items = getChallenges();
+      if (!items.length) {
+        list.innerHTML = '<div style="color:var(--muted); font-size:0.92rem;">এখনো কোনো কাস্টম চ্যালেঞ্জ আসেনি। বাম পাশের ফর্ম থেকে চ্যালেঞ্জ পাঠান।</div>';
+        return;
+      }
+
+      list.innerHTML = items.map(item => `
+        <div class="challenge-item">
+          <div style="display:flex; justify-content:space-between; gap:8px; font-weight:700;">
+            <span>${escapeHtml(item.challengerName)}</span>
+            <span style="color:var(--fire-2); font-size:0.84rem;">${escapeHtml(item.mode)}</span>
+          </div>
+          <div style="font-size:0.88rem; color:var(--cyan); margin-top:4px;">টার্গেট: ${escapeHtml(item.targetTeam)}</div>
+          ${item.notes ? `<div style="font-size:0.88rem; color:#dce4ff; margin-top:5px;">${escapeHtml(item.notes)}</div>` : ''}
+          <div class="challenge-meta">
+            <span>যোগাযোগ: ${escapeHtml(item.contactPhone)}</span>
+            <span>${escapeHtml(item.time)}</span>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    function escapeHtml(str) {
+      return String(str).replace(/[&<>"']/g, m => ({
+        '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
+      }[m]));
+    }
+
+    function buildFormData() {
+      return {
+        challengerName: document.getElementById('challengerName').value.trim(),
+        targetTeam: document.getElementById('targetTeam').value,
+        mode: document.getElementById('mode').value,
+        contactPhone: document.getElementById('contactPhone').value.trim(),
+        notes: document.getElementById('notes').value.trim(),
+        time: new Date().toLocaleString('bn-BD')
+      };
+    }
+
+    document.getElementById('challengeForm').addEventListener('submit', (e) => {
+      e.preventDefault();
+      const data = buildFormData();
+      if (!data.challengerName || !data.contactPhone) return;
+      const items = getChallenges();
+      items.unshift(data);
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(items));
+      renderChallenges();
+      e.target.reset();
+      showToast('কাস্টম চ্যালেঞ্জ ইনবক্সে যুক্ত হয়েছে!');
+    });
+
+    document.getElementById('sendWaBtn').addEventListener('click', () => {
+      const data = buildFormData();
+      const text =
+        `🔥 *Free Fire Custom Challenge*\n` +
+        `• চ্যালেঞ্জার: ${data.challengerName || 'N/A'}\n` +
+        `• টার্গেট: ${data.targetTeam}\n` +
+        `• মোড: ${data.mode}\n` +
+        `• যোগাযোগ/UID: ${data.contactPhone || 'N/A'}\n` +
+        `• নোট: ${data.notes || '-'}`;
+      window.open(`https://wa.me/8801979207616?text=${encodeURIComponent(text)}`, '_blank', 'noopener');
+    });
+
+    function clearChallenges() {
+      localStorage.removeItem(STORAGE_KEY);
+      renderChallenges();
+      showToast('ইনবক্স ক্লিয়ার করা হয়েছে।');
+    }
+
+    renderChallenges();
+  </script>
+</body>
+</html>
